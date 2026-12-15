@@ -9,7 +9,7 @@ Money transfer API based on the [PicPay backend challenge](https://github.com/Pi
 1. payer and payee exist
 2. the payer is not a merchant (`LOJISTA`)
 3. the payer has enough balance
-4. an external authorizer (`util.devi.tools/api/v2/authorize`) approves it. This is a mock service that sometimes says no, so an occasional "Autorização negada" is expected.
+4. an external authorizer (`util.devi.tools/api/v2/authorize`) approves it. This mock refuses calls at random with HTTP 403, which the API reports as "Erro na autorização do serviço". Retrying usually works.
 
 If all checks pass, both balances change in a single database transaction and a notification for the payee goes to the `email-processed` Kafka topic. A consumer in the same app picks it up and calls the notification mock, retrying with a fixed back-off when the call fails.
 
